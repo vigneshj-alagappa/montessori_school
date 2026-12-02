@@ -16,7 +16,7 @@ export const PAGE_META = {
   about: {
     path: '/about',
     title: 'About Us | Alagappa Montessori School, Karaikudi',
-    description: 'Founded in 1953, Alagappa Montessori School teaches through the Play Way method in a prepared environment, with a message from our Head Mistress.'
+    description: 'Founded in 1953, Alagappa Montessori School teaches through the Play Way method in a prepared environment, with a message from our Headmistress.'
   },
   gallery: {
     path: '/gallery',

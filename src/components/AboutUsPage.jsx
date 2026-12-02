@@ -28,7 +28,7 @@ export function AboutUsPage() {
               The Montessori education method calls for free activity within a &ldquo;prepared environment&rdquo;, meaning an educational environment tailored to meet basic human characteristics, to the specific characteristics of children at different ages, and to the individual personalities of each child. This allows the child to develop independence in all areas according to his or her inner psychological directives.
             </p>
             <p>
-              The school has a vast area for playing. There are fifteen classrooms with sufficient ventilation and adequate furniture. The classes function from Lower Kindergarten to V Standard. A large number of play things are provided to educate and entertain the kids. Safe and efficient transport service is also available to the children.
+              The school has a vast area for playing. There are 25 classrooms with sufficient ventilation and adequate furniture. The classes function from Lower Kindergarten to V Standard. A large number of play things are provided to educate and entertain the kids. Safe and efficient transport service is also available to the children.
             </p>
             <p>
               Our Montessori teachers are certified in using Dr. Montessori&rsquo;s methods and materials to lovingly guide each child in developing unique abilities within a carefully planned curriculum.

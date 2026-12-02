@@ -24,7 +24,8 @@ export function usePage() {
       const link = e.target.closest('a[href]')
       if (!link || link.target || link.origin !== window.location.origin) return
       e.preventDefault()
-      if (link.pathname !== window.location.pathname) window.history.pushState(null, '', link.pathname)
+      const url = link.pathname + link.search
+      if (url !== window.location.pathname + window.location.search) window.history.pushState(null, '', url)
       setPage(pageFromPath(link.pathname))
       window.scrollTo({ top: 0, behavior: 'instant' })
     }

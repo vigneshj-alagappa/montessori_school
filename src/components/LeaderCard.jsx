@@ -1,5 +1,5 @@
 import { withBase } from '../paths'
-/* Profile card used for the founder, trustees and Head Mistress */
+/* Profile card used for the founder, trustees and Headmistress */
 export function LeaderCard({ person, tint, greeting }) {
   return (
     <article className="leader">
@@ -28,6 +28,7 @@ export function LeaderCard({ person, tint, greeting }) {
             <p>{person.signoff.regards}</p>
             <p><strong>{person.signoff.name}</strong></p>
             <p>{person.signoff.role}</p>
+            {person.signoff.extra && <p>{person.signoff.extra}</p>}
           </div>
         )}
       </div>

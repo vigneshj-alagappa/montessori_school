@@ -12,6 +12,12 @@ const sendLinks = ({ subject, body }) => [
   ['Email app', `mailto:${INFO.email}?subject=${q(subject)}&body=${q(body)}`]
 ]
 
+// Class chosen on a home page class card (?class=LKG), if any
+const chosenClass = () => {
+  const c = typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('class')
+  return classes.some(([name]) => name === c) ? c : ''
+}
+
 // Name fields: form field name, label, and whether it must be filled in
 const NAME_FIELDS = [['father', "Father's name", true], ['mother', "Mother's name", true], ['guardian', "Guardian's name", false]]
 
@@ -95,7 +101,7 @@ export function EnquiryForm() {
         <input required type="tel" name="phone" autoComplete="tel" />
       </label>
       <label>Class of interest
-        <select name="class" defaultValue="">
+        <select name="class" defaultValue={chosenClass()}>
           <option value="">Select a class</option>
           {classes.map(([c]) => <option key={c}>{c}</option>)}
         </select>

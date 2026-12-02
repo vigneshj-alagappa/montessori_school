@@ -7,7 +7,7 @@ import { Wave } from './Wave'
 export function HeroSection() {
   return (
     <section className="hero">
-      <img className="hero-photo" src={withBase('/AM_School_front_elevation.png')} alt="Front view of the Alagappa Montessori School building" />
+      <img className="hero-photo" src={withBase('/web/school-building.jpg')} alt="Front view of the Alagappa Montessori School building" />
       <div className="shell hero-inner">
         <div className="hero-copy">
           <Decor />

@@ -8,7 +8,7 @@ export function CtaSection() {
     <section className="admissions">
       <Wave className="wave-top" />
       <div className="shell admissions-inner">
-        <img src={withBase('/Children_cropped.png')} alt="" loading="lazy" />
+        <img src={withBase('/web/children.jpg')} alt="" loading="lazy" />
         <div>
           <h2>Admissions open</h2>
           <p className="brush">LKG to V Standard</p>
