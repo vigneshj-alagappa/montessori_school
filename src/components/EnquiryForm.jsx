@@ -4,13 +4,28 @@ import { Icon } from './Icon'
 
 const q = encodeURIComponent
 
-/* Ways to send the enquiry. A mailto: link alone does nothing on computers without
-   an email app set up, so Gmail and Outlook open in the browser as well. */
-const sendLinks = ({ subject, body }) => [
-  ['Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${q(INFO.email)}&su=${q(subject)}&body=${q(body)}`],
-  ['Outlook', `https://outlook.live.com/mail/0/deeplink/compose?to=${q(INFO.email)}&subject=${q(subject)}&body=${q(body)}`],
-  ['Email app', `mailto:${INFO.email}?subject=${q(subject)}&body=${q(body)}`]
+/* Ways to send the enquiry: Gmail (addressed to the school) or WhatsApp (to the school's number) */
+const sendLinks = ({ subject, body, whatsapp }) => [
+  ['Gmail', 'mail', `https://mail.google.com/mail/?view=cm&fs=1&to=${q(INFO.email)}&su=${q(subject)}&body=${q(body)}`],
+  ['WhatsApp', 'whatsapp', `${INFO.whatsappHref}?text=${q(whatsapp)}`]
 ]
+
+// Emoji shown before each line of the WhatsApp message
+const EMOJI = { father: '👨', mother: '👩', guardian: '🧑' }
+
+/* The enquiry as a WhatsApp message: *text* shows in bold in WhatsApp, empty fields are left out */
+const whatsappText = ({ names, phone, cls, note }) => [
+  '🏫 *Admission Enquiry – Alagappa Montessori School*',
+  '',
+  'Hello, I would like to know about admission for my child.',
+  '',
+  ...names.map(([key, label, value]) => `${EMOJI[key]} *${label}:* ${value}`),
+  `📞 *Phone number:* ${phone}`,
+  `🎒 *Class of interest:* ${cls || 'Not specified'}`,
+  ...(note ? ['', '💬 *Message:*', note] : []),
+  '',
+  'Kindly share the admission details. Thank you! 🙏'
+].join('\n')
 
 // Class chosen on a home page class card (?class=LKG), if any
 const chosenClass = () => {
@@ -29,30 +44,23 @@ export function EnquiryForm() {
   const prepare = (e) => {
     e.preventDefault()
     const form = new FormData(e.target)
-    const names = NAME_FIELDS.map(([key, label]) => [label, form.get(key).trim()]).filter(([, value]) => value)
+    const names = NAME_FIELDS.map(([key, label]) => [key, label, form.get(key).trim()]).filter(([, , value]) => value)
     const name = form.get('father').trim()
+    const phone = form.get('phone').trim()
+    const cls = form.get('class')
+    const note = form.get('message').trim()
     const body = [
-      ...names.map(([label, value]) => `${label}: ${value}`),
-      `Phone number: ${form.get('phone')}`,
-      `Class of interest: ${form.get('class') || 'Not specified'}`,
+      ...names.map(([, label, value]) => `${label}: ${value}`),
+      `Phone number: ${phone}`,
+      `Class of interest: ${cls || 'Not specified'}`,
       '',
-      form.get('message')
+      note
     ].join('\n')
     setCopied(false)
-    setMessage({ subject: `School enquiry from ${name}`, body })
+    setMessage({ subject: `School enquiry from ${name}`, body, whatsapp: whatsappText({ names, phone, cls, note }) })
   }
 
   const fullText = () => `To: ${INFO.email}\nSubject: ${message.subject}\n\n${message.body}`
-
-  // Opens the device's own list of installed apps (Gmail, Outlook, Mail, ...)
-  const canShare = typeof navigator.share === 'function'
-  const share = async () => {
-    try {
-      await navigator.share({ title: message.subject, text: fullText() })
-    } catch {
-      // Closed without choosing an app
-    }
-  }
 
   const copy = async () => {
     try {
@@ -67,23 +75,17 @@ export function EnquiryForm() {
     return (
       <div className="info tint-butter" role="status">
         <h3>Send your enquiry</h3>
-        <p>Your message is ready. Choose how to send it, then press Send in the email that opens.</p>
+        <p>Your message is ready. Send it by Gmail or WhatsApp, then press Send in the app that opens.</p>
         <div className="send-options">
-          {sendLinks(message).map(([label, href]) => (
-            <a key={label} className="btn-outline" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-              <Icon name="mail" size={18} /> {label}
+          {sendLinks(message).map(([label, icon, href]) => (
+            <a key={label} className="btn-outline" href={href} target="_blank" rel="noopener noreferrer">
+              <Icon name={icon} size={18} /> {label}
             </a>
           ))}
-          {canShare && (
-            <button type="button" className="btn-outline" onClick={share}>
-              <Icon name="share" size={18} /> Choose an app
-            </button>
-          )}
           <button type="button" className="btn-outline" onClick={copy}>
             <Icon name="copy" size={18} /> {copied ? 'Copied' : 'Copy message'}
           </button>
         </div>
-        {canShare && <p className="send-hint">“Choose an app” shows the apps on your device. If the school’s address is not filled in there, send it to {INFO.email}.</p>}
         <p>Or call <a href={INFO.phoneHref}>{INFO.phone}</a>, or write to <a href={`mailto:${INFO.email}`}>{INFO.email}</a>.</p>
         <button type="button" className="btn" onClick={() => setMessage(null)}>Back to the form</button>
       </div>

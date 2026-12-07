@@ -34,7 +34,7 @@ export function AboutUsPage() {
               Our Montessori teachers are certified in using Dr. Montessori&rsquo;s methods and materials to lovingly guide each child in developing unique abilities within a carefully planned curriculum.
             </p>
           </div>
-          <a className="btn" href={withBase('/management')}>Meet our people <Icon name="arrow" size={20} /></a>
+          <a className="btn" href={withBase('/management')}>Meet our Leadership <Icon name="arrow" size={20} /></a>
         </div>
       </section>
 

@@ -17,7 +17,7 @@ export function MontessoriAreasSection() {
         </div>
         {/* Pointing at (or tapping) a card shows that area in full below the cards */}
         <ul className="areas">
-          {montessoriAreas.map(({ card, summary, tint }, i) => (
+          {montessoriAreas.map(({ card, sub, tint }, i) => (
             <li key={card}>
               <button
                 type="button"
@@ -29,19 +29,12 @@ export function MontessoriAreasSection() {
                 aria-controls="area-detail"
               >
                 <h3>{card}</h3>
-                <p>{summary}</p>
+                <p>{sub}</p>
               </button>
             </li>
           ))}
         </ul>
         <div id="area-detail" className={`area-card area-detail tint-${area.tint}`} key={area.title} aria-live="polite">
-          <div className="area-head">
-            <span className="area-num">{active + 1}</span>
-            <div>
-              <h3>{area.title}</h3>
-              <p className="area-sub">{area.sub}</p>
-            </div>
-          </div>
           <div className="area-body">
             {area.text.map((p) => <p key={p}>{p}</p>)}
             <p className="area-outcomes-label">Learning outcomes</p>

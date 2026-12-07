@@ -4,7 +4,7 @@ import { facilities, facilitiesPhoto } from '../data'
 import { Icon } from './Icon'
 import { SectionHeading } from './SectionHeading'
 
-const INTERVAL = 2500 // ms between photos while a tile is pointed at
+const INTERVAL = 1500 // ms between photos while a tile is pointed at
 
 export function FacilitiesSection() {
   // Facility being pointed at (or tapped), or null for the general photo

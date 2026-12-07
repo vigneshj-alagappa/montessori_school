@@ -2,12 +2,12 @@
 export const SCHOOL = 'Alagappa Montessori School'
 export const INFO = {
   address: 'College Road, Alagappapuram, Karaikudi, 630003',
-  phone: '044 4997 1111, Ext. 0902',
+  phone: '044 4997 1111,',
   phoneShort: '044 4997 1111',
-  phoneHref: 'tel:+914449971111,0902',
+  phoneHref: 'tel:+914449971111',
   email: 'montessori@alagappa.org',
-  whatsapp: '86678 74754',
-  whatsappHref: 'https://wa.me/918667874754',
+  whatsapp: '87784 93238',
+  whatsappHref: 'https://wa.me/918778493238',
   hours: '9:00 AM to 3:30 PM'
 }
 // Opens the school in Google Maps (app on phones)
@@ -458,12 +458,12 @@ export const awakeningGenius = {
 }
 
 export const schoolLife = [
-  ['sun', '10-acre campus', 'A sprawling campus with shady trees.'],
-  ['star', 'Sports', 'Volleyball, football, kho-kho, cricket, kabaddi, skipping, running races, hurdle races and various outdoor games that promote fitness, teamwork, discipline and sportsmanship.'],
-  ['smile', 'Arts and activities', 'Dance, music, keyboard, chess and silambam, with drawing, handwork and physical education.'],
-  ['book', 'English medium', 'English is the medium of instruction, with special emphasis on Tamil. Hindi is also taught.'],
-  ['bed', 'Hostel', 'Separate hostels for boys and girls from LKG to Std. V, with hygienic and nutritious food.'],
-  ['mail', 'Safe arrival SMS', 'Parents get an SMS when their child reaches school, and updates by phone, SMS and email.']
+  ['sun', '10-acre campus', 'A sprawling 10-acre green campus with shady trees, open play areas and fresh air for every child.'],
+  ['star', 'Sports', 'Volleyball, football, kho-kho, cricket, kabaddi and races that build fitness, teamwork and discipline.'],
+  ['smile', 'Arts and activities', 'Dance, music, keyboard, chess and silambam, along with drawing, handwork and physical education.'],
+  ['book', 'English medium', 'English is the medium of instruction, with special emphasis on Tamil. Hindi is also taught to all.'],
+  ['bed', 'Hostel', 'Separate hostels for boys and girls from LKG to Std. V, with hygienic and nutritious food every day.'],
+  ['mail', 'Safe arrival SMS', 'Parents get an SMS when their child reaches school, and regular updates by phone, SMS and email.']
 ]
 
 /* Contact page */
@@ -500,5 +500,5 @@ export const announcement = {
     'A spectacular 100% winning achievement, showcasing the talent, dedication and determination of our young champions!'
   ],
   closing: 'Congratulations to all 75 winners! You have made our school proud!',
-  link: ['/gallery', 'See our achievements']
+  link: ['/gallery', 'our students achievements']
 }

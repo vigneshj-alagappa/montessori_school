@@ -52,14 +52,14 @@ export function AnnouncementSplash() {
       className="splash"
       aria-labelledby="splash-title"
       onClose={close}
-      // A click anywhere closes it, except on the achievements link (which closes it and opens the Gallery)
-      onClick={(e) => { if (!e.target.closest('a')) close() }}
     >
+      {/* The badge sits above the card so it never covers the photo */}
+      <div className="splash-wrap">
+      <span className="splash-badge"><Icon name="award" size={22} /> Champions 2026</span>
       <div className="splash-card">
         <button type="button" className="splash-close" onClick={close} aria-label="Close">✕</button>
         <div className="splash-photo">
           <img src={withBase(a.photo)} alt={a.photoAlt} />
-          <span className="splash-badge"><Icon name="award" size={22} /> Champions 2026</span>
         </div>
         {/* All text sits on the photo, at the bottom */}
         <div className="splash-body">
@@ -78,7 +78,7 @@ export function AnnouncementSplash() {
               </div>
           </div>
         </div>
-        <p className="splash-hint">Tap anywhere to continue</p>
+      </div>
       </div>
     </dialog>
   )
