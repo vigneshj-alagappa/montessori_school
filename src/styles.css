@@ -2319,3 +2319,24 @@ body {
 .locate-section {
   scroll-margin-top: 80px
 }
+/* Enquiry form: Gmail and WhatsApp send buttons, side by side */
+.form-send {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem
+}
+
+.form-send .btn {
+  flex: 1 1 10rem;
+  justify-content: center
+}
+
+.btn-whatsapp {
+  background: #1fa855;
+  box-shadow: 0 8px 18px rgba(31, 168, 85, .28)
+}
+
+.btn-whatsapp:hover {
+  background: #178a45
+}

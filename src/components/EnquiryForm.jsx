@@ -56,8 +56,13 @@ export function EnquiryForm() {
       '',
       note
     ].join('\n')
+    const ready = { subject: `School enquiry from ${name}`, body, whatsapp: whatsappText({ names, phone, cls, note }) }
+    // Open the app of the button pressed (Gmail or WhatsApp) with the message filled in
+    const app = e.nativeEvent.submitter?.value
+    const link = sendLinks(ready).find(([label]) => label === app)
+    if (link) window.open(link[2], '_blank', 'noopener')
     setCopied(false)
-    setMessage({ subject: `School enquiry from ${name}`, body, whatsapp: whatsappText({ names, phone, cls, note }) })
+    setMessage({ ...ready, app })
   }
 
   const fullText = () => `To: ${INFO.email}\nSubject: ${message.subject}\n\n${message.body}`
@@ -75,7 +80,7 @@ export function EnquiryForm() {
     return (
       <div className="info tint-butter" role="status">
         <h3>Send your enquiry</h3>
-        <p>Your message is ready. Send it by Gmail or WhatsApp, then press Send in the app that opens.</p>
+        <p>{message.app ? `${message.app} has opened with your message. Press Send there. If it did not open, use a button below.` : 'Your message is ready. Send it by Gmail or WhatsApp, then press Send in the app that opens.'}</p>
         <div className="send-options">
           {sendLinks(message).map(([label, icon, href]) => (
             <a key={label} className="btn-outline" href={href} target="_blank" rel="noopener noreferrer">
@@ -111,7 +116,10 @@ export function EnquiryForm() {
       <label>Your message
         <textarea rows="4" name="message" />
       </label>
-      <button className="btn">Send by email <Icon name="arrow" size={20} /></button>
+      <div className="form-send">
+        <button className="btn" name="app" value="Gmail"><Icon name="mail" size={20} /> Gmail</button>
+        <button className="btn btn-whatsapp" name="app" value="WhatsApp"><Icon name="whatsapp" size={20} /> WhatsApp</button>
+      </div>
     </form>
   )
 }
