@@ -159,18 +159,14 @@ export const gallerySections = [
       ['Bharatanatyam, Divine World Book of Records 2025', '/calendar-2026/achievements-07.jpg'],
       ['Lincoln Book of Records, multiple activities', '/calendar-2026/achievements-08.jpg'],
       ['Competition prize winner', '/calendar-2026/achievements-09.jpg'],
-      ['Competition trophy winner', '/calendar-2026/achievements-10.jpg'],
       ['Global and 3rd Generation competition winners', '/calendar-2026/achievements-11.jpg'],
       ['Global and 3rd Generation competition winners', '/calendar-2026/achievements-12.jpg'],
       ['SIP Academy drawing competition winners', '/calendar-2026/achievements-13.jpg'],
       ['Certificate winners', '/calendar-2026/achievements-14.jpg'],
       ['Certificate winners', '/calendar-2026/achievements-15.jpg'],
       ['Certificate winners', '/calendar-2026/achievements-16.jpg'],
-      ['Competition prize winner', '/calendar-2026/achievements-17.jpg'],
-      ['Competition prize winner', '/calendar-2026/achievements-18.jpg'],
-      ['Competition prize winner', '/calendar-2026/achievements-19.jpg'],
       ['Aathichudi record, JACKHI Book of World Records', '/calendar-2026/achievements-20.jpg'],
-      ['Three state gold medals in Silambam', '/calendar-2026/achievements-21.jpg']
+      ['Competition trophy winner', '/calendar-2026/achievements-10.jpg']
     ]
   },
   {
@@ -284,7 +280,7 @@ export const gallerySections = [
     title: 'Campus',
     sub: 'A safe, green campus for your child to grow',
     photos: [
-      ['Alagappa Montessori School building', '/calendar-2026/AM_School_front_elevation.png'],
+      ['Alagappa Montessori School building', '/web/school-building.jpg'],
       ['Alagappa Hostel, Karaikudi', '/calendar-2026/Hostel.png'],
       ['Computer lab', '/Drive%20Photos/IMG_1937.jpg'],
       ['Smart classroom', '/Drive%20Photos/IMG_1947.jpg']
@@ -476,6 +472,8 @@ export const admissionSteps = [
 // Instagram reels shown on the Gallery "Videos" tab (newest first). Add a reel by
 // pasting the code from its link: instagram.com/reel/<code>/
 export const galleryVideos = [
+  ['DgrLdStJb4m', '7 December 2026'],
+  ['DgbsYYpRMPG', '1 December 2026'],
   ['DgRis99R7yW', '27 November 2026'],
   ['DfZtKjJpLe_', '6 November 2026'],
   ['DeyojYexdND', '22 October 2026'],
